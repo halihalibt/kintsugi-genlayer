@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --celadon-moon: #eaeeeb;
+  --celadon-mist: #a6b4b1;
+  --tenmoku-kiln: #1b1714;
+  --urushi-black: #0a0908;
+  --gold-leaf: #e2b857;
+  --gold-molten: #ffdf82;
+  --vermilion-seal: #b6362b;
+  --brass-warm: #c9a45b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: #0a0908;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: transparent;
+}
+
+/* Hide browser scrollbar; the right-edge brass kiln-temperature gauge replaces it */
+html::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+html {
+  scrollbar-width: none;
+}
+
+@layer components {
+  /* Carved vermilion red ceramic chop seal (wallet authenticator pressed into porcelain) */
+  .kintsugi-chop-seal {
+    position: relative;
+    border: 2.5px solid rgba(182, 54, 43, 0.88);
+    border-radius: 7px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 248, 242, 0.52), rgba(235, 224, 218, 0.2)),
+      rgba(182, 54, 43, 0.055);
+    box-shadow:
+      0 10px 24px rgba(105, 34, 26, 0.14),
+      inset 0 0 0 2px rgba(182, 54, 43, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+
+  .kintsugi-chop-seal:hover {
+    transform: translateY(-2px) rotate(-1.5deg);
+    box-shadow:
+      0 16px 32px rgba(145, 42, 32, 0.22),
+      inset 0 0 0 2px rgba(182, 54, 43, 0.26);
+  }
+
+  .kintsugi-chop-seal:active {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  /* Translucent handmade torn Washi rice-paper PR diff slip tucked beside ceramic cracks */
+  .washi-diff-slip {
+    position: relative;
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 253, 248, 0.86) 0%,
+        rgba(241, 242, 236, 0.78) 54%,
+        rgba(226, 230, 224, 0.74) 100%
+      );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+      0 16px 34px rgba(24, 34, 32, 0.16),
+      0 2px 6px rgba(24, 34, 32, 0.08),
+      inset 0 0 24px rgba(255, 252, 242, 0.55);
+    clip-path: polygon(
+      0% 1.5%,
+      4% 0%,
+      12% 1.8%,
+      24% 0.4%,
+      39% 1.5%,
+      54% 0.2%,
+      71% 1.6%,
+      86% 0.3%,
+      97% 1.4%,
+      100% 0.8%,
+      99.2% 18%,
+      100% 42%,
+      99% 68%,
+      100% 96%,
+      95% 99.5%,
+      82% 98.2%,
+      65% 100%,
+      49% 98.4%,
+      31% 99.8%,
+      16% 98.3%,
+      4% 99.6%,
+      0.5% 97%,
+      0% 74%,
+      0.8% 46%,
+      0% 21%
+    );
+  }
+
+  .washi-diff-slip-active {
+    box-shadow:
+      0 22px 44px rgba(154, 108, 32, 0.28),
+      0 0 0 1px rgba(226, 184, 87, 0.65),
+      inset 0 0 28px rgba(255, 238, 192, 0.48);
+  }
+
+  /* Machined antique brass switch housing for the Kiln Pull Lever */
+  .brass-lever-housing {
+    background: linear-gradient(
+      145deg,
+      #dec282 0%,
+      #b79046 38%,
+      #8b682c 76%,
+      #c6a35c 100%
+    );
+    border: 1px solid rgba(255, 238, 192, 0.58);
+    box-shadow:
+      0 22px 48px rgba(0, 0, 0, 0.72),
+      0 0 32px rgba(218, 166, 68, 0.18),
+      inset 0 1px 1px rgba(255, 248, 224, 0.8),
+      inset 0 -2px 5px rgba(52, 34, 10, 0.65);
+  }
+
+  .brass-lever-slot {
+    background: linear-gradient(
+      180deg,
+      #140f0a 0%,
+      #251b12 45%,
+      #0f0b07 100%
+    );
+    box-shadow:
+      inset 0 4px 12px rgba(0, 0, 0, 0.92),
+      0 1px 0 rgba(255, 240, 200, 0.35);
+  }
+
+  /* Recessed dark obsidian-urushi stoneware slate at bottom */
+  .urushi-ceramic-slate {
+    background: linear-gradient(
+      165deg,
+      rgba(36, 33, 29, 0.90) 0%,
+      rgba(20, 18, 16, 0.94) 55%,
+      rgba(13, 12, 10, 0.97) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(214, 178, 104, 0.28);
+    box-shadow:
+      0 32px 72px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 232, 182, 0.16),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  /* Engraved recessed gold plate button */
+  .gold-foil-plate {
+    background: linear-gradient(
+      180deg,
+      #d8b468 0%,
+      #b58b3c 55%,
+      #9a712a 100%
+    );
+    border: 1px solid rgba(255, 238, 194, 0.65);
+    box-shadow:
+      0 8px 24px rgba(176, 128, 42, 0.34),
+      inset 0 1px 0 rgba(255, 248, 224, 0.72);
+  }
+
+  .gold-foil-plate:hover {
+    background: linear-gradient(
+      180deg,
+      #e6c478 0%,
+      #c69a48 55%,
+      #a87e33 100%
+    );
+  }
+}
+
+.kintsugi-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+.kintsugi-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.kintsugi-scroll::-webkit-scrollbar-thumb {
+  background: rgba(214, 178, 104, 0.36);
+}
