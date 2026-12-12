@@ -1,0 +1,192 @@
+{
+  "chainId": 61999,
+  "address": "0xb70bc21FCf9711267D934E056fCF65C1f7323C1b",
+  "sourceSha256": "1f4e24add593475c00c95e956e77c42c81c89fb616ec2ae8923dc3d89ed07d04",
+  "receipts": [
+    {
+      "hash": "0xefd0cfa46c99afdf0a03a51f82693ed4b7fcb88d93767fd09fd5fb7865406117",
+      "created_at": "2026-12-12T09:15:06.811778+00:00",
+      "from_address": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "txExecutionResultName": "FINISHED_WITH_RETURN",
+      "result_name": "MAJORITY_AGREE",
+      "action": "deploy",
+      "execution": "SUCCESS",
+      "votes": {
+        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+      }
+    },
+    {
+      "hash": "0x51f38a6c3e9525b3d15125f3d6cc10adfeb3e4ebc335669269d6679c3889a213",
+      "created_at": "2026-12-12T09:16:03.739304+00:00",
+      "from_address": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "txExecutionResultName": "FINISHED_WITH_RETURN",
+      "result_name": "MAJORITY_AGREE",
+      "action": "open0",
+      "execution": "SUCCESS",
+      "votes": {
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+        "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+        "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+        "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+      }
+    },
+    {
+      "hash": "0x085cfe9316e134c73f671eee73f67ba6b50a37241f71efdd29f919b3b8b5ee45",
+      "created_at": "2026-12-12T09:16:40.258569+00:00",
+      "from_address": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "txExecutionResultName": "FINISHED_WITH_RETURN",
+      "result_name": "MAJORITY_AGREE",
+      "action": "open1",
+      "execution": "SUCCESS",
+      "votes": {
+        "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+        "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+        "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+      }
+    },
+    {
+      "hash": "0x12ef0948721c1c5dcc7bfcccf027fbb5bd27db3ff56e4b0a6b9bc9437c926304",
+      "created_at": "2026-12-12T09:17:18.908867+00:00",
+      "from_address": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "txExecutionResultName": "FINISHED_WITH_RETURN",
+      "result_name": "MAJORITY_AGREE",
+      "action": "open2",
+      "execution": "SUCCESS",
+      "votes": {
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+        "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+      }
+    },
+    {
+      "hash": "0x937d4c12aec86dc9bbdab95b89d8d0528de415054c3b0734499545a5368613f4",
+      "created_at": "2026-12-12T09:18:00.258054+00:00",
+      "from_address": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "txExecutionResultName": "FINISHED_WITH_RETURN",
+      "result_name": "MAJORITY_AGREE",
+      "action": "review0",
+      "execution": "SUCCESS",
+      "votes": {
+        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+        "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+      }
+    },
+    {
+      "hash": "0x2eff7f84cf8c3469adedd84be22e9207cc68049f77def2d73ae67a7bcaf0f55a",
+      "created_at": "2026-12-12T09:18:50.562446+00:00",
+      "from_address": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "txExecutionResultName": "FINISHED_WITH_RETURN",
+      "result_name": "MAJORITY_AGREE",
+      "action": "review1",
+      "execution": "SUCCESS",
+      "votes": {
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+        "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+        "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+      }
+    }
+  ],
+  "finalizedState": [
+    {
+      "audit_runs": 1,
+      "confidence_score": 100,
+      "diff_excerpt": "Release notes: 2021-08-26)\n\n * `TimelockController`: Add additional isOperationReady check.\n",
+      "escrow_amount": "0 GEN",
+      "fracture_id": "PR-1042",
+      "issue_url": "https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2021/08/GHSA-fg47-3c2x-m2wr/GHSA-fg47-3c2x-m2wr.json",
+      "justification": "Release 4.3.1 explicitly adds an isOperationReady check to TimelockController and is listed as a patched version for the advisory, directly addressing the executor privilege-escalation and timelock takeover vulnerability.",
+      "last_arbiter": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "payout_bps": 10000,
+      "pr_url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/v4.3.1/CHANGELOG.md",
+      "quorum_votes": 0,
+      "repo_name": "OpenZeppelin/openzeppelin-contracts",
+      "researcher": "Public advisory GHSA-fg47-3c2x-m2wr",
+      "severity": "CRITICAL",
+      "severity_rubric": "Match the reviewed advisory severity for a corresponding documented fix. CRITICAL 100%, HIGH 60%, MODERATE or LOW 20%. Reject unrelated changes. Historical review only.",
+      "source_status": "REACHABLE",
+      "status": "REPAIRED",
+      "submitter": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "title": "TimelockController release 4.3.1"
+    },
+    {
+      "audit_runs": 1,
+      "confidence_score": 80,
+      "diff_excerpt": "Release notes: 2022-08-10)\n\n### Breaking changes\n\n * `ECDSA`: `recover(bytes32,bytes)` and `tryRecover(bytes32,bytes)` no longer accept compact signatures to prevent malleability. Compact signature support remains available using `recover(bytes32,bytes32,bytes32)` and `tryRecover(bytes32,bytes32,bytes32)`.\n",
+      "escrow_amount": "0 GEN",
+      "fracture_id": "PR-1043",
+      "issue_url": "https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2022/08/GHSA-4h98-2769-gh6h/GHSA-4h98-2769-gh6h.json",
+      "justification": "Release notes document the exact fix matching the advisory for ECDSA compact signature functions.",
+      "last_arbiter": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "payout_bps": 6000,
+      "pr_url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/v4.7.3/CHANGELOG.md",
+      "quorum_votes": 0,
+      "repo_name": "OpenZeppelin/openzeppelin-contracts",
+      "researcher": "Public advisory GHSA-4h98-2769-gh6h",
+      "severity": "HIGH",
+      "severity_rubric": "Match the reviewed advisory severity for a corresponding documented fix. CRITICAL 100%, HIGH 60%, MODERATE or LOW 20%. Reject unrelated changes. Historical review only.",
+      "source_status": "REACHABLE",
+      "status": "REPAIRED",
+      "submitter": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "title": "ECDSA release 4.7.3"
+    },
+    {
+      "audit_runs": 0,
+      "confidence_score": 0,
+      "diff_excerpt": "",
+      "escrow_amount": "0 GEN",
+      "fracture_id": "PR-1044",
+      "issue_url": "https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2023/06/GHSA-wprv-93r4-jj2p/GHSA-wprv-93r4-jj2p.json",
+      "justification": "Fracture registered on StudioNet. Pull the brass kiln lever to initiate GenVM severity arbitration.",
+      "last_arbiter": "",
+      "payout_bps": 0,
+      "pr_url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/v4.9.2/CHANGELOG.md",
+      "quorum_votes": 0,
+      "repo_name": "OpenZeppelin/openzeppelin-contracts",
+      "researcher": "Public advisory GHSA-wprv-93r4-jj2p",
+      "severity": "UNRATED",
+      "severity_rubric": "Match the reviewed advisory severity for a corresponding documented fix. CRITICAL 100%, HIGH 60%, MODERATE or LOW 20%. Reject unrelated changes. Historical review only.",
+      "source_status": "PENDING",
+      "status": "OPEN",
+      "submitter": "0xe00b7D84e3140437575039be4B4bC8362F94669B",
+      "title": "MerkleProof release 4.9.2"
+    }
+  ]
+}
