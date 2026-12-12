@@ -1,5 +1,7 @@
 # KINTSUGI
 
+[Open KINTSUGI](https://halihalibt.github.io/kintsugi-genlayer/)
+
 KINTSUGI lets maintainers and reviewers compare a published OpenZeppelin Contracts security advisory with the release that documents its fix. A GenLayer Intelligent Contract records the review, its evidence and the proposed share of a declared bounty.
 
 [Stable StudioNet contract](https://explorer-studio.genlayer.com/address/0xb70bc21FCf9711267D934E056fCF65C1f7323C1b) · Chain 61999
