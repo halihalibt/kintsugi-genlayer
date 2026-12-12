@@ -7,7 +7,6 @@ import {
   X,
 } from "lucide-react";
 import {
-  computeDisbursedGen,
   formatGenTotal,
   formatShortAddress,
   parseNumericGen,
@@ -64,28 +63,23 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
   onResetTx,
 }) => {
   // Stage 4 Obsidian Urushi Form State
-  const [title, setTitle] = useState("");
-  const [repoName, setRepoName] = useState("genlayer-labs/escrow-core");
-  const [researcher, setResearcher] = useState(
-    "0x7cA920E14F8b39D0219cA45B7e41B"
-  );
-  const [escrowAmount, setEscrowAmount] = useState("150,000 GEN");
+  const [title, setTitle] = useState("UUPSUpgradeable release 4.3.2");
+  const [repoName, setRepoName] = useState("OpenZeppelin/openzeppelin-contracts");
+  const [researcher, setResearcher] = useState("Public advisory GHSA-5vp3-v4hc-gx76");
+  const [escrowAmount, setEscrowAmount] = useState("0 GEN");
   const [issueUrl, setIssueUrl] = useState(
-    "https://raw.githubusercontent.com/ethereum/go-ethereum/master/README.md"
+    "https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2021/09/GHSA-5vp3-v4hc-gx76/GHSA-5vp3-v4hc-gx76.json"
   );
   const [prUrl, setPrUrl] = useState(
-    "https://raw.githubusercontent.com/genlayerlabs/genlayer-project-boilerplate/main/README.md"
+    "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/v4.3.2/CHANGELOG.md"
   );
-  const [severityRubric, setSeverityRubric] = useState("");
+  const [severityRubric, setSeverityRubric] = useState(
+    "Match the published GHSA severity when the release documents the fix. Reject unrelated changes."
+  );
   const [formError, setFormError] = useState<string | null>(null);
 
   const totalEscrowGen = useMemo(
     () => fractures.reduce((sum, f) => sum + parseNumericGen(f.escrow_amount), 0),
-    [fractures]
-  );
-
-  const totalDisbursedGen = useMemo(
-    () => fractures.reduce((sum, f) => sum + computeDisbursedGen(f), 0),
     [fractures]
   );
 
@@ -120,7 +114,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
       !severityRubric.trim()
     ) {
       setFormError(
-        "Complete vulnerability title, repository, recipient, escrow deposit, and severity rubric."
+        "Complete vulnerability title, repository, attribution, declared bounty, and severity rubric."
       );
       return;
     }
@@ -128,7 +122,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
       !issueUrl.trim().startsWith("https://") ||
       !prUrl.trim().startsWith("https://")
     ) {
-      setFormError("Both Issue URL and Fix PR URL must start with https://");
+      setFormError("Both GHSA URL and release notes URL must start with https://");
       return;
     }
     await onOpenFracture({
@@ -275,7 +269,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
       </section>
 
       {/* =========================================================================
-          STAGE 02 · 1180°C // MISTY CELADON STONE & WASHI PR DIFF SEAMS
+          STAGE 02 · 1180°C // MISTY CELADON STONE & WASHI RELEASE NOTES
          ========================================================================= */}
       <section
         id="stage-seam"
@@ -330,7 +324,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
                     </span>
                   </div>
 
-                  {/* Torn Translucent Washi Rice-Paper PR Diff Slip */}
+                  {/* Torn Translucent Washi Rice-Paper Release Slip */}
                   <article
                     onClick={() => onSelectFracture(item.fracture_id, true)}
                     className={`washi-diff-slip cursor-pointer px-5 py-4 transition duration-300 hover:-translate-y-1 ${
@@ -347,12 +341,12 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
                         title={item.pr_url}
                         className="ml-2 inline-flex items-center gap-1 text-[#6e5220] hover:text-[#1b2220]"
                       >
-                        <span>PR</span>
+                        <span>RELEASE</span>
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     </div>
 
-                    {/* Crisp Line-Numbered Diff Preview */}
+                    {/* Release notes preview */}
                     <div className="space-y-1 font-mono text-[10.5px] leading-relaxed">
                       {diffLines.map((line, lIdx) => {
                         const isAdd = line.trim().startsWith("+");
@@ -437,15 +431,14 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
           })}
         </div>
 
-        {/* Asymmetric Sculptural Kiln Stage: Left 5-Node Molten Gold Ring + Right Brass Lever & Ruling */}
+        {/* Asymmetric Sculptural Kiln Stage: Left Molten Gold Ring + Right Brass Lever & Ruling */}
         {selectedFracture && (
           <div className="mx-auto grid w-full max-w-[1020px] grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* LEFT: 5-Node Optimistic Democracy Molten Gold Crucible */}
+            {/* LEFT: Molten Gold Crucible */}
             <div className="flex flex-col items-center lg:col-span-6">
               <MoltenCrucibleRing
                 status={selectedFracture.status}
                 severity={selectedFracture.severity}
-                quorumVotes={selectedFracture.quorum_votes}
                 confidenceScore={selectedFracture.confidence_score}
                 pouring={isSelectedPouring}
               />
@@ -461,7 +454,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 hover:text-[#f6d98c]"
                   >
-                    <span>ISSUE</span>
+                    <span>GHSA</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   <span>·</span>
@@ -471,7 +464,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 hover:text-[#f6d98c]"
                   >
-                    <span>PR PATCH</span>
+                    <span>RELEASE NOTES</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   <span>·</span>
@@ -484,9 +477,9 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
             <div className="space-y-8 lg:col-span-6">
               <BrassPullLever
                 pouring={isSelectedPouring}
-                repaired={selectedFracture.status === "REPAIRED"}
+                closed={selectedFracture.status !== "OPEN"}
                 needsWallet={!isSandboxMode && !isConnected}
-                titleLabel={t.leverTitle}
+                titleLabel={selectedFracture.status === "OPEN" ? t.leverTitle : selectedFracture.status}
                 pullHint={t.leverPullHint}
                 pouringLabel={t.leverPouring}
                 connectLabel={t.leverConnectSeal}
@@ -505,7 +498,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
                       {t.quorumLabel}
                     </div>
                     <div className="mt-0.5 text-sm font-semibold text-[#f8ebd0]">
-                      {selectedFracture.quorum_votes}/5
+                      {selectedFracture.status === "OPEN" ? t.pending : selectedFracture.consensus ?? t.noReceipt}
                     </div>
                   </div>
 
@@ -514,8 +507,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
                       {t.payoutLabel}
                     </div>
                     <div className="mt-0.5 text-sm font-semibold text-[#f3cd6e]">
-                      {Math.round(selectedFracture.payout_bps / 100)}% (
-                      {formatGenTotal(computeDisbursedGen(selectedFracture))})
+                      {Math.round(selectedFracture.payout_bps / 100)}%
                     </div>
                   </div>
                 </div>
@@ -589,9 +581,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
           </div>
           <KintsugiShardCluster
             repairedCount={stats.repaired_count}
-            resolvedLabel={`${t.resolvedPrefix} ${formatGenTotal(
-              totalDisbursedGen
-            )} ${t.disbursedSuffix}`}
+            resolvedLabel={`${t.resolvedPrefix} ${stats.repaired_count}`}
           />
         </div>
 
@@ -622,7 +612,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
                   maxLength={120}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. ORACLE FLASH-LOAN BYPASS"
+                  placeholder="e.g. UUPSUpgradeable release 4.3.2"
                   className="w-full rounded border border-[#d8b468]/22 bg-[#0c0a08]/85 px-3.5 py-2.5 font-mono text-xs text-[#f8eed8] outline-none placeholder:text-[#7c705c] focus:border-[#e6c478]/70"
                 />
               </div>
@@ -700,7 +690,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
                 rows={2}
                 value={severityRubric}
                 onChange={(e) => setSeverityRubric(e.target.value)}
-                placeholder="Define CRITICAL (100%), HIGH (60%), and LOW (20%) exploit criteria..."
+                placeholder="Match the advisory severity and documented fix..."
                 className="w-full resize-none rounded border border-[#d8b468]/22 bg-[#0c0a08]/85 px-3.5 py-2.5 font-mono text-xs text-[#f8eed8] outline-none placeholder:text-[#7c705c] focus:border-[#e6c478]/70"
               />
             </div>
@@ -743,7 +733,7 @@ export const KintsugiActs: React.FC<KintsugiActsProps> = ({
             )}
 
             <div className="text-center font-mono text-[9.5px] tracking-[0.14em] text-[#9c8a68]/65">
-              {t.gaslessHint}
+              {t.feeHint}
             </div>
           </div>
         </form>

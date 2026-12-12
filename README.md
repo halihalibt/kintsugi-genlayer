@@ -10,7 +10,7 @@ KINTSUGI lets maintainers and reviewers compare a published OpenZeppelin Contrac
 
 Select an open record, inspect the advisory and release notes, connect a StudioNet wallet and pull the brass lever. Signing a review uses test GEN. A case can be adjudicated once by any account. A failed review leaves it open.
 
-For a new case replace all example fields. Use the repository name `OpenZeppelin/openzeppelin-contracts`, a public attribution, a declared amount such as `0 GEN`, a descriptive title and a severity rubric. Supply the raw GitHub reviewed advisory JSON and the tagged release's raw CHANGELOG.md. Example pair for the UUPSUpgradeable release:
+The form defaults to GHSA-5vp3-v4hc-gx76 and the official OpenZeppelin 4.3.2 release notes. Review the example before signing. For another case, update the advisory and version together. Use the repository name `OpenZeppelin/openzeppelin-contracts`, a public attribution, a declared amount such as `0 GEN`, a descriptive title and a severity rubric. Supply the raw GitHub reviewed advisory JSON and the tagged release's raw CHANGELOG.md. Example pair for the UUPSUpgradeable release:
 
 - https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2021/09/GHSA-5vp3-v4hc-gx76/GHSA-5vp3-v4hc-gx76.json
 - https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/v4.3.2/CHANGELOG.md
@@ -21,7 +21,7 @@ Use only public material. Titles, attributions and declared amounts are user sta
 
 The leader and validators fetch both documents independently. The advisory must cover the npm package and identify the release as a fixed version. The model evaluates whether that release describes a corresponding fix. Each validator compares the advisory identifier, modification date, published severity, version, release section and decision, allowing up to 25 points of confidence difference.
 
-A matched critical, high or low review records 100%, 60% or 20% respectively. Moderate maps to low. Rejection records zero. REPAIRED means the published remediation was matched, without independent code execution or verification of a deployed application. The excerpt shows release notes. The contract leaves the legacy vote counter at zero because actual votes belong to the transaction receipt.
+A matched critical, high or low review records 100%, 60% or 20% respectively. Moderate maps to low. Rejection records zero. REPAIRED means the published remediation was matched, without independent code execution or verification of a deployed application. The excerpt shows official release notes. The contract does not review PR diffs. Only OPEN cases can be submitted for arbitration. The UI shows the consensus result from archived review receipts or a finalized receipt observed in this session. If neither is available the result is marked unavailable. The gold ring is decorative. The contract leaves the legacy vote counter at zero because actual votes belong to the transaction receipt.
 
 Remote availability, changing advisories, incomplete release notes and model disagreement can prevent a decision. Only the first 3,000 characters of the release section and 1,400 characters of advisory details are assessed. The register is public and unpaginated.
 

@@ -230,7 +230,7 @@ export const VermilionSealDrawer: React.FC<VermilionSealDrawerProps> = ({
           }`}
         >
           <Shield className="h-3.5 w-3.5 text-[#c89a40]" />
-          <span>{t.gaslessHint}</span>
+          <span>{t.feeHint}</span>
         </div>
       </div>
     </div>

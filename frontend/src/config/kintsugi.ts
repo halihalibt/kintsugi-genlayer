@@ -14,7 +14,8 @@ export interface BountyFracture {
   severity: SeverityRating;
   payout_bps: number; // 10000 = 100%, 6000 = 60%, 2000 = 20%, 0 = 0%
   confidence_score: number; // 0..100
-  quorum_votes: number; // 0..5
+  quorum_votes: number;
+  consensus?: string;
   diff_excerpt: string;
   justification: string;
   source_status: string;
@@ -94,10 +95,10 @@ export const SANDBOX_FRACTURES: BountyFracture[] = [
     severity: "CRITICAL",
     payout_bps: 10000,
     confidence_score: 98,
-    quorum_votes: 5,
+    quorum_votes: 0,
     diff_excerpt: `- (bool ok,) = recipient.call{value: amt}("");\n- lockedBalances[recipient] -= amt;\n+ lockedBalances[recipient] -= amt;\n+ require(!timelockPaused, "TIMELOCK_GUARD");\n+ (bool ok,) = recipient.call{value: amt}("");`,
     justification:
-      "Compromised treasury timelock re-entrancy confirmed. Patch restores strict checks-effects-interactions; 100% gold seal poured.",
+      "Compromised treasury timelock re-entrancy confirmed. Patch restores strict checks-effects-interactions; simulated share 100%.",
     source_status: "REACHABLE",
     submitter: "0x0667E16B3F356340fB40B8984f17496b5e552721",
     last_arbiter: "0x0667E16B3F356340fB40B8984f17496b5e552721",
@@ -119,10 +120,10 @@ export const SANDBOX_FRACTURES: BountyFracture[] = [
     severity: "HIGH",
     payout_bps: 6000,
     confidence_score: 91,
-    quorum_votes: 5,
+    quorum_votes: 0,
     diff_excerpt: `- function setQuorumWeight(uint256 w) external {\n+ function setQuorumWeight(uint256 w) external onlyTimelock {\n+   require(w >= MIN_QUORUM && w <= MAX_QUORUM);\n    quorumWeight = w;`,
     justification:
-      "Unauthenticated quorum weight mutation blocked by adding onlyTimelock guard and bounds check. High-severity 60% bounty released.",
+      "Unauthenticated quorum weight mutation blocked by adding onlyTimelock guard and bounds check. High-severity simulated share 60%.",
     source_status: "REACHABLE",
     submitter: "0x0667E16B3F356340fB40B8984f17496b5e552721",
     last_arbiter: "0x0667E16B3F356340fB40B8984f17496b5e552721",
@@ -144,10 +145,10 @@ export const SANDBOX_FRACTURES: BountyFracture[] = [
     severity: "LOW",
     payout_bps: 2000,
     confidence_score: 88,
-    quorum_votes: 4,
+    quorum_votes: 0,
     diff_excerpt: `- return (spotPrice * weightSum) / precision;\n+ return Math.mulDiv(spotPrice, weightSum, precision);`,
     justification:
-      "Intermediate multiplication overflow in view estimator resolved via safe mulDiv. No funds at risk; 20% low-severity bounty cleared.",
+      "Intermediate multiplication overflow in view estimator resolved via safe mulDiv. No funds at risk; simulated share 20%.",
     source_status: "REACHABLE",
     submitter: "0x0667E16B3F356340fB40B8984f17496b5e552721",
     last_arbiter: "0x0667E16B3F356340fB40B8984f17496b5e552721",
@@ -193,9 +194,4 @@ export function parseNumericGen(amountStr: string): number {
 
 export function formatGenTotal(n: number): string {
   return `${Math.round(n).toLocaleString("en-US")} GEN`;
-}
-
-export function computeDisbursedGen(fracture: BountyFracture): number {
-  if (fracture.status !== "REPAIRED") return 0;
-  return Math.round((parseNumericGen(fracture.escrow_amount) * fracture.payout_bps) / 10000);
 }

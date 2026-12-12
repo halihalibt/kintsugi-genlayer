@@ -3,7 +3,7 @@ import { Loader2 } from "lucide-react";
 
 interface BrassPullLeverProps {
   pouring: boolean;
-  repaired: boolean;
+  closed: boolean;
   needsWallet: boolean;
   titleLabel: string;
   pullHint: string;
@@ -20,7 +20,7 @@ interface BrassPullLeverProps {
  */
 export const BrassPullLever: React.FC<BrassPullLeverProps> = ({
   pouring,
-  repaired,
+  closed,
   needsWallet,
   titleLabel,
   pullHint,
@@ -46,7 +46,7 @@ export const BrassPullLever: React.FC<BrassPullLeverProps> = ({
   };
 
   const triggerThrow = () => {
-    if (pouring) return;
+    if (closed || pouring) return;
     if (needsWallet) {
       onOpenSeal();
       return;
@@ -56,7 +56,7 @@ export const BrassPullLever: React.FC<BrassPullLeverProps> = ({
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (pouring) return;
+    if (closed || pouring) return;
     if (needsWallet) {
       onOpenSeal();
       return;
@@ -69,7 +69,7 @@ export const BrassPullLever: React.FC<BrassPullLeverProps> = ({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragging || pouring) return;
+    if (!dragging || closed || pouring) return;
     if (Math.abs(e.clientY - startYRef.current) > 6) {
       movedRef.current = true;
     }
@@ -79,6 +79,7 @@ export const BrassPullLever: React.FC<BrassPullLeverProps> = ({
   const handlePointerUp = () => {
     if (!dragging) return;
     setDragging(false);
+    if (closed || pouring) return;
     if (!movedRef.current) {
       // Single click throws the brass lever cleanly
       triggerThrow();
@@ -104,7 +105,8 @@ export const BrassPullLever: React.FC<BrassPullLeverProps> = ({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         role="button"
-        tabIndex={0}
+        tabIndex={closed || pouring ? -1 : 0}
+        aria-disabled={closed || pouring}
         aria-label={titleLabel}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -113,7 +115,7 @@ export const BrassPullLever: React.FC<BrassPullLeverProps> = ({
           }
         }}
         className={`brass-lever-housing relative flex h-44 w-20 shrink-0 select-none flex-col items-center justify-between rounded-md px-3 py-3 transition ${
-          pouring
+          closed ? "cursor-not-allowed" : pouring
             ? "cursor-wait"
             : "cursor-grab active:cursor-grabbing hover:brightness-105"
         }`}
@@ -159,19 +161,13 @@ export const BrassPullLever: React.FC<BrassPullLeverProps> = ({
         <button
           type="button"
           onClick={triggerThrow}
-          disabled={pouring}
+          disabled={closed || pouring}
           className="block text-left font-mono text-[11px] font-medium tracking-[0.16em] text-[#d8b468] underline decoration-[#d8b468]/45 underline-offset-4 transition hover:text-[#fff2cc] disabled:opacity-60"
         >
-          {pouring
-            ? pouringLabel
-            : needsWallet
-              ? connectLabel
-              : repaired
-                ? completeLabel
-                : pullHint}
+          {closed ? completeLabel : pouring ? pouringLabel : needsWallet ? connectLabel : pullHint}
         </button>
         <div className="font-mono text-[9.5px] tracking-[0.12em] text-[#a6926c]/75">
-          {pouring ? "1250°C · TENMOKU KILN ACTIVE" : "DRAG DOWN OR CLICK LEVER"}
+          {closed ? null : pouring ? "1250°C · TENMOKU KILN ACTIVE" : "DRAG DOWN OR CLICK LEVER"}
         </div>
       </div>
     </div>

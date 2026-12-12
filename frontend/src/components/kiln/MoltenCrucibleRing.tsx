@@ -8,25 +8,23 @@ function lerp(a: number, b: number, t: number): number {
 interface MoltenCrucibleRingProps {
   status: FractureStatus;
   severity: SeverityRating;
-  quorumVotes: number; // 0..5
   confidenceScore: number; // 0..100
   pouring: boolean;
 }
 
 /**
- * 5-Node Optimistic Democracy Molten Gold Crucible embedded in the 1250°C Tenmoku Kiln.
+ * Decorative Molten Gold Crucible embedded in the 1250°C Tenmoku Kiln.
  * Mirrors the sculpted pentagonal liquid-gold ring from the KINTSUGI concept artwork.
  */
 export const MoltenCrucibleRing: React.FC<MoltenCrucibleRingProps> = ({
   status,
   severity,
-  quorumVotes,
   confidenceScore,
   pouring,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const propsRef = useRef({ status, severity, quorumVotes, confidenceScore, pouring });
-  propsRef.current = { status, severity, quorumVotes, confidenceScore, pouring };
+  const propsRef = useRef({ status, severity, confidenceScore, pouring });
+  propsRef.current = { status, severity, confidenceScore, pouring };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -60,7 +58,6 @@ export const MoltenCrucibleRing: React.FC<MoltenCrucibleRingProps> = ({
       const {
         status: st,
         severity: sev,
-        quorumVotes: votes,
         pouring: isPouring,
       } = propsRef.current;
 
@@ -77,7 +74,7 @@ export const MoltenCrucibleRing: React.FC<MoltenCrucibleRingProps> = ({
       ctx.arc(cx, cy, size * 0.49, 0, Math.PI * 2);
       ctx.fill();
 
-      // Compute the 5 validator crucible node coordinates (organic pentagon)
+      // Compute the 5 decorative crucible node coordinates (organic pentagon)
       const nodes: Array<{ x: number; y: number; active: boolean }> = [];
       for (let i = 0; i < 5; i++) {
         const baseAngle = -Math.PI * 0.5 + (i / 5) * Math.PI * 2;
@@ -86,7 +83,7 @@ export const MoltenCrucibleRing: React.FC<MoltenCrucibleRingProps> = ({
         nodes.push({
           x: cx + Math.cos(baseAngle) * nr,
           y: cy + Math.sin(baseAngle) * nr,
-          active: isPouring ? true : i < votes,
+          active: isPouring || st === "REPAIRED",
         });
       }
 
@@ -158,7 +155,7 @@ export const MoltenCrucibleRing: React.FC<MoltenCrucibleRingProps> = ({
         drawRingChannels("rgba(164, 122, 56, 0.35)", channelWidth * 0.55);
       }
 
-      // 3. Draw the 5 Sculpted Molten Gold Validator Beads
+      // 3. Draw the 5 Sculpted Molten Gold Beads
       nodes.forEach((n, idx) => {
         const pulse = isPouring ? 1 + Math.sin(time * 6 + idx * 1.2) * 0.16 : 1 + Math.sin(time * 1.8 + idx) * 0.04;
         const beadR = (n.active || isPouring ? 15.5 : 12.5) * pulse;
@@ -250,10 +247,10 @@ export const MoltenCrucibleRing: React.FC<MoltenCrucibleRingProps> = ({
       <canvas ref={canvasRef} className="block h-full w-full" />
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
         <div className="font-mono text-[9.5px] tracking-[0.2em] text-[#d6be8a]/75">
-          {pouring ? "POURING" : "QUORUM"}
+          {pouring ? "POURING" : "STATUS"}
         </div>
-        <div className="mt-0.5 font-serif text-2xl font-semibold text-[#f8e6ba]">
-          {pouring ? "5/5" : `${quorumVotes}/5`}
+        <div className="mt-0.5 font-serif text-lg font-semibold text-[#f8e6ba]">
+          {pouring ? "…" : status}
         </div>
         <div className="font-mono text-[9px] tracking-[0.16em] text-[#c4a76e]/70">
           {confidenceScore > 0 ? `${confidenceScore}% CONF` : "STANDBY"}

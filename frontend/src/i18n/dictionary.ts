@@ -21,6 +21,8 @@ export interface KintsugiDict {
   kilnHeading: string;
   kilnSub: string;
   quorumLabel: string;
+  noReceipt: string;
+  pending: string;
   severityLabel: string;
   justificationLabel: string;
   payoutLabel: string;
@@ -32,7 +34,6 @@ export interface KintsugiDict {
 
   // Stage 4: Obsidian Urushi & New Fracture Slate
   resolvedPrefix: string;
-  disbursedSuffix: string;
   urushiArtifactsLabel: string;
   openFractureTitle: string;
   fieldTitle: string;
@@ -57,7 +58,7 @@ export interface KintsugiDict {
   noWalletMsg: string;
   disconnect: string;
   switchStudioNet: string;
-  gaslessHint: string;
+  feeHint: string;
   audioOn: string;
   audioOff: string;
 
@@ -75,43 +76,44 @@ export interface KintsugiDict {
 
 export const DICTIONARY: Record<Locale, KintsugiDict> = {
   en: {
-    brandSub: "OPEN-SOURCE BUG BOUNTY ARBITRATION // GENLAYER // STUDIONET 61999",
-    metricEscrow: "TOTAL BOUNTY ESCROW:",
+    brandSub: "GHSA & OPENZEPPELIN RELEASE NOTES // GENLAYER // STUDIONET 61999",
+    metricEscrow: "DECLARED BOUNTIES:",
     metricRepaired: "REPAIRED FRACTURES:",
-    metricOpen: "ACTIVE ARBITRATION:",
+    metricOpen: "OPEN CASES:",
     sealConnect: "契 // CONNECT SENTINEL",
     sealConnected: "契 // SEAL ACTIVE",
     sealSub: "Press vermilion chop to link StudioNet wallet",
     scrollHint: "DESCEND ALONG THE GOLDEN SEAM",
 
     seamTitle: "BRANCHING VULNERABILITY SEAMS",
-    seamSub: "TOUCH ANY WASHI DIFF SLIP TO LOAD INTO THE 1250°C TENMOKU KILN",
+    seamSub: "SELECT A RELEASE RECORD TO VIEW THE EVIDENCE IN THE KILN",
     selectToArbitrate: "LOAD INTO KILN BENCH",
     selectedForKiln: "IN KILN CRUCIBLE",
     openUnratedTag: "OPEN // UNRATED",
 
     kilnHeading: "GENLAYER AI CONSENSUS SEVERITY ARBITRATION BENCH",
-    kilnSub: "gl.nondet.web.render -> ISSUE & PR DIFF -> 5-NODE OPTIMISTIC DEMOCRACY",
-    quorumLabel: "AI VALIDATOR QUORUM:",
+    kilnSub: "GHSA ADVISORY + OFFICIAL RELEASE NOTES // GENLAYER CONSENSUS",
+    noReceipt: "NO RECEIPT",
+    pending: "PENDING",
+    quorumLabel: "RECEIPT CONSENSUS:",
     severityLabel: "SEVERITY RATING:",
     justificationLabel: "JUSTIFICATION:",
-    payoutLabel: "DISBURSEMENT RATIO:",
+    payoutLabel: "RECORDED SHARE:",
     leverTitle: "ARBITRATE & POUR GOLD //",
     leverPullHint: "PULL TO SEAL",
     leverPouring: "POURING 24K GOLD...",
     leverConnectSeal: "PRESS 契 SEAL FIRST",
-    leverComplete: "GOLD SEALED · PULL TO RE-AUDIT",
+    leverComplete: "CASE CLOSED",
 
     resolvedPrefix: "RESOLVED //",
-    disbursedSuffix: "DISBURSED",
     urushiArtifactsLabel: "GOLDEN-REPAIRED CELADON ARTIFACTS",
     openFractureTitle: "OPEN NEW BUG BOUNTY FRACTURE",
     fieldTitle: "VULNERABILITY TITLE",
     fieldRepo: "TARGET REPOSITORY",
-    fieldResearcher: "WHITEHAT RECIPIENT",
-    fieldEscrow: "ESCROW DEPOSIT (GEN)",
-    fieldIssueUrl: "ISSUE / REPORT URL (https://)",
-    fieldPrUrl: "FIX PR / DIFF URL (https://)",
+    fieldResearcher: "PUBLIC ATTRIBUTION",
+    fieldEscrow: "DECLARED BOUNTY (GEN)",
+    fieldIssueUrl: "GHSA ADVISORY JSON URL",
+    fieldPrUrl: "OFFICIAL RELEASE NOTES URL",
     fieldRubric: "TARGET SEVERITY RUBRIC",
     deployFractureBtn: "DEPLOY FRACTURE // STUDIONET 61999",
     deployingFractureBtn: "CARVING FRACTURE ON-CHAIN...",
@@ -129,29 +131,29 @@ export const DICTIONARY: Record<Locale, KintsugiDict> = {
       "No browser EVM wallet detected. Install MetaMask, Rabby, OKX, or Bitget Wallet to press your seal.",
     disconnect: "LIFT SEAL",
     switchStudioNet: "SWITCH TO STUDIONET (61999)",
-    gaslessHint: "0 GEN REQUIRED // GASLESS EXECUTION ON STUDIONET",
+    feeHint: "Declarations and ratios only. No bounty custody or transfers. Writes use test GEN.",
     audioOn: "Porcelain Chime Audio On",
     audioOff: "Porcelain Chime Muted",
 
     txSwitching: "Switching wallet to StudioNet (61999)...",
     txSign: "Confirm signature on your chop seal wallet...",
     txSubmitted: "Fracture transaction broadcast to StudioNet...",
-    txInspecting: "Validators fetching live GitHub Issue & PR diff URLs...",
+    txInspecting: "Awaiting GHSA and release notes review...",
     txPouring: "Optimistic Democracy pouring molten 24K gold consensus...",
-    txFinalized: "Gold lacquer solidified on StudioNet.",
-    txFailed: "Arbitration rejected or contract reverted.",
+    txFinalized: "Record finalized and verified.",
+    txFailed: "Transaction or verification failed.",
 
     severityLabels: {
       UNRATED: "UNRATED (OPEN)",
-      CRITICAL: "CRITICAL (100% BPS)",
-      HIGH: "HIGH (60% BPS)",
-      LOW: "LOW (20% BPS)",
-      REJECTED: "REJECTED (0% BPS)",
+      CRITICAL: "CRITICAL (100%)",
+      HIGH: "HIGH (60%)",
+      LOW: "LOW (20%)",
+      REJECTED: "REJECTED (0%)",
     },
   },
   zh: {
-    brandSub: "开源漏洞悬赏与修复定级金缮仲裁协议 // GENLAYER // STUDIONET 61999",
-    metricEscrow: "托管赏金总额：",
+    brandSub: "GHSA 公告与 OpenZeppelin 官方发布说明核验 // GENLAYER // STUDIONET 61999",
+    metricEscrow: "申报赏金总额：",
     metricRepaired: "已金缮弥合裂隙：",
     metricOpen: "待仲裁裂隙：",
     sealConnect: "契 // 落印接入哨兵",
@@ -160,33 +162,34 @@ export const DICTIONARY: Record<Locale, KintsugiDict> = {
     scrollHint: "循金缮裂隙向下步入窑变深处",
 
     seamTitle: "瓷面分支漏洞裂隙",
-    seamSub: "轻触任意和纸代码补丁切片，将其送入 1250°C 曜变天目窑炉仲裁",
+    seamSub: "轻触和纸记录，查看公告与官方发布说明",
     selectToArbitrate: "送入窑炉仲裁台",
     selectedForKiln: "当前窑炉聚焦",
     openUnratedTag: "待定级 // 未弥合",
 
     kilnHeading: "GENLAYER AI 共识定级与熔金仲裁台",
-    kilnSub: "gl.nondet.web.render -> 抓取漏洞报告与补丁 -> 5 节点乐观民主共识",
-    quorumLabel: "AI 验证者法定人数：",
+    kilnSub: "GHSA 公告与官方发布说明核验 // GENLAYER 共识",
+    noReceipt: "暂无回执",
+    pending: "待仲裁",
+    quorumLabel: "回执共识结果：",
     severityLabel: "漏洞定级结果：",
     justificationLabel: "共识法理裁决：",
-    payoutLabel: "赏金浇筑比例：",
+    payoutLabel: "仲裁比例：",
     leverTitle: "拉下铜闸 · 仲裁熔金 //",
     leverPullHint: "向下拨动封金",
     leverPouring: "24K 液态金漆涌流中...",
     leverConnectSeal: "请先轻按朱砂「契」印",
-    leverComplete: "金线已凝 · 再次拉闸复审",
+    leverComplete: "已结案",
 
     resolvedPrefix: "已金缮结案 //",
-    disbursedSuffix: "赏金已放行",
     urushiArtifactsLabel: "已弥合金缮青瓷残片",
     openFractureTitle: "刻开新漏洞悬赏裂隙",
     fieldTitle: "漏洞标题",
     fieldRepo: "目标开源仓库",
-    fieldResearcher: "白帽接收地址",
-    fieldEscrow: "托管赏金总额 (GEN)",
-    fieldIssueUrl: "漏洞报告公开链接 (https://)",
-    fieldPrUrl: "修复 PR / 补丁链接 (https://)",
+    fieldResearcher: "公开署名",
+    fieldEscrow: "申报赏金 (GEN)",
+    fieldIssueUrl: "GHSA 公告 JSON 链接",
+    fieldPrUrl: "官方发布说明链接",
     fieldRubric: "定级标准与验收细则",
     deployFractureBtn: "刻入裂隙上链 // STUDIONET 61999",
     deployingFractureBtn: "正在写入 STUDIONET...",
@@ -204,17 +207,17 @@ export const DICTIONARY: Record<Locale, KintsugiDict> = {
       "未检测到 EVM 钱包插件。请安装 MetaMask、Rabby、OKX 或 Bitget 钱包以落印签名。",
     disconnect: "起印断开",
     switchStudioNet: "切换至 STUDIONET (61999)",
-    gaslessHint: "免 GAS 交互 // StudioNet 0 GEN 即可签名",
+    feeHint: "仅记录赏金申报与仲裁比例，不托管或转账。写入需测试 GEN。",
     audioOn: "瓷磬金漆声效已开",
     audioOff: "瓷磬声效静音",
 
     txSwitching: "正在切换钱包至 StudioNet (61999)...",
     txSign: "请在钱包中确认落印签名...",
     txSubmitted: "裂隙交易已广播至 StudioNet...",
-    txInspecting: "验证者正在实时抓取 Issue 与 PR 补丁原文...",
+    txInspecting: "等待 GHSA 公告与官方发布说明核验…",
     txPouring: "乐观民主验证者正在定级并浇筑 24K 金漆...",
-    txFinalized: "金缮定级与赏金切分已永久刻入链上。",
-    txFailed: "仲裁被拒绝或合约执行回滚。",
+    txFinalized: "链上记录已最终确认并读回。",
+    txFailed: "交易或状态验证失败。",
 
     severityLabels: {
       UNRATED: "待定级 (OPEN)",

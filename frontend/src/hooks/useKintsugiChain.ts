@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import archive from "../../../evidence/studionet.json";
 import { createClient } from "genlayer-js";
 import { studionet } from "genlayer-js/chains";
 import { TransactionHashVariant } from "genlayer-js/types";
@@ -127,9 +128,9 @@ function normalizeStats(raw: unknown, list: BountyFracture[]): KilnStats {
 }
 
 function inspectReceiptExecution(receipt: unknown): {
-  succeeded: boolean;
-  reason?: string;
-} {
+  succeeded: true;
+  resultName: string;
+} | { succeeded: false; reason: string } {
   const rec = (unwrapGenLayerValue(receipt) ?? {}) as Record<string, unknown>;
   const consensus = rec.consensus_data as Record<string, unknown> | undefined;
   const leaderArr = Array.isArray(consensus?.leader_receipt)
@@ -140,7 +141,7 @@ function inspectReceiptExecution(receipt: unknown): {
   const execResult = String(
     leader?.execution_result ?? rec.execution_result ?? ""
   ).toUpperCase();
-  const resultName = String(rec.result_name ?? "").toUpperCase();
+  const resultName = String(rec.result_name ?? rec.resultName ?? "").toUpperCase();
 
   if (execResult === "ERROR" || execResult === "FAILED" || execResult === "REVERTED") {
     const detail =
@@ -164,7 +165,7 @@ function inspectReceiptExecution(receipt: unknown): {
       rec.txExecutionResultName !== "FINISHED_WITH_RETURN" || resultName !== "MAJORITY_AGREE") {
     return { succeeded: false, reason: String(rec.txExecutionResultName || execResult || "Execution unverified") };
   }
-  return { succeeded: true };
+  return { succeeded: true, resultName };
 }
 
 function formatReadableError(err: unknown): string {
@@ -208,6 +209,7 @@ export function useKintsugiChain({
     targetFractureId: null,
   });
 
+  const results = useRef(new Map<string, string>());
   const signalSeqRef = useRef<number>(1);
   const stageTimerRef = useRef<number | null>(null);
 
@@ -278,6 +280,19 @@ export function useKintsugiChain({
 
       const listRaw = Array.isArray(rawList) ? rawList : [];
       const normalized = listRaw.map(normalizeFracture);
+      for (const row of normalized) {
+        if (row.status === "OPEN") continue;
+        row.consensus = results.current.get(row.fracture_id);
+        if (row.consensus || archive.address !== KINTSUGI_CONTRACT_ADDRESS) continue;
+        const index = archive.finalizedState.findIndex((f) =>
+          f.fracture_id === row.fracture_id && f.issue_url === row.issue_url &&
+          f.status === row.status && f.severity === row.severity && f.audit_runs === 1);
+        if (index < 0) continue;
+        const review = archive.receipts.find((r) => r.action === "review" + index);
+        if (review?.lifecycle.state === "finalized" && review.execution === "SUCCESS") {
+          row.consensus = review.result_name;
+        }
+      }
       setFractures(normalized);
       setStats(normalizeStats(rawStats, normalized));
       setRpcStatus("live");
@@ -448,13 +463,13 @@ export function useKintsugiChain({
     [fractures, account, emitPourSignal, ensureStudioNet, createWriteClient, refreshFractures]
   );
 
-  const arbitrateFracture = useCallback(
+  const runArbitration = useCallback(
     async (fractureId: string): Promise<BountyFracture | null> => {
+      const existing = fractures.find((f) => f.fracture_id === fractureId);
+      if (existing?.status !== "OPEN") return null;
       clearStageTimer();
 
       if (!IS_KINTSUGI_LIVE) {
-        const existing = fractures.find((f) => f.fracture_id === fractureId);
-        if (!existing) return null;
 
         setPouringId(fractureId);
         emitPourSignal("pour");
@@ -494,18 +509,15 @@ export function useKintsugiChain({
         let nextSeverity: SeverityRating = "HIGH";
         let nextBps = 6000;
         let nextStatus: FractureStatus = "REPAIRED";
-        let nextQuorum = 5;
         let nextConfidence = 93;
-        let nextJust =
-          "5/5 AI validators verified state-protection fix against target rubric. 60% high-severity gold lacquer sealed.";
+        let nextJust = "Simulated assessment. No on-chain decision.";
 
         if (text.includes("spam") || text.includes("invalid") || text.includes("typo")) {
           nextSeverity = "REJECTED";
           nextBps = 0;
           nextStatus = "REJECTED";
           nextConfidence = 95;
-          nextJust =
-            "Submission does not remediate an exploitable security vulnerability under the rubric. 0% bounty disbursed.";
+          nextJust = "Simulated assessment. No on-chain decision.";
         } else if (
           text.includes("re-entrancy") ||
           text.includes("replay") ||
@@ -516,8 +528,7 @@ export function useKintsugiChain({
           nextSeverity = "CRITICAL";
           nextBps = 10000;
           nextConfidence = 98;
-          nextJust =
-            "5/5 Optimistic Democracy quorum verified critical exploit patch. 100% escrowed gold poured to whitehat recipient.";
+          nextJust = "Simulated assessment. No on-chain decision.";
         } else if (
           text.includes("overflow") ||
           text.includes("leak") ||
@@ -525,10 +536,8 @@ export function useKintsugiChain({
         ) {
           nextSeverity = "LOW";
           nextBps = 2000;
-          nextQuorum = 4;
           nextConfidence = 89;
-          nextJust =
-            "Bounded edge-case exception resolved without direct fund exposure. 20% low-severity gold seal finalized.";
+          nextJust = "Simulated assessment. No on-chain decision.";
         }
 
         const updated: BountyFracture = {
@@ -537,7 +546,7 @@ export function useKintsugiChain({
           severity: nextSeverity,
           payout_bps: nextBps,
           confidence_score: nextConfidence,
-          quorum_votes: nextQuorum,
+          quorum_votes: 0,
           justification: nextJust,
           source_status: "REACHABLE",
           last_arbiter: account ?? "0x0667E16B3F356340fB40B8984f17496b5e552721",
@@ -647,6 +656,7 @@ export function useKintsugiChain({
           throw new Error(check.reason || "arbitrate_fracture reverted on-chain.");
         }
 
+        results.current.set(fractureId, check.resultName);
         const updatedList = await refreshFractures();
         const updatedRecord =
           updatedList.find((f) => f.fracture_id === fractureId) ?? null;
@@ -698,6 +708,17 @@ export function useKintsugiChain({
       refreshFractures,
     ]
   );
+
+  const arbitrationPending = useRef(false);
+  const arbitrateFracture = useCallback(async (id: string) => {
+    if (arbitrationPending.current) return null;
+    arbitrationPending.current = true;
+    try {
+      return await runArbitration(id);
+    } finally {
+      arbitrationPending.current = false;
+    }
+  }, [runArbitration]);
 
   const resetTxFeedback = useCallback(() => {
     setTxFeedback({
